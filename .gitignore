@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+public/resume.pdf
+public/images/profile.*
+
+# Private source files: never commit these to GitHub.
+private-content/
+
+# Explicitly approved browser-visible production configuration.
+!.env.production
