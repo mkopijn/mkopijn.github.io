@@ -15,3 +15,78 @@
 .hero-portrait{width:100%}.about-photo img{height:auto}.gallery img{width:100%}
 .section h2,.project-body h3,.timeline h3{overflow-wrap:anywhere}
 @media(max-width:360px){.hero h1{font-size:38px}.contact h2{font-size:46px}.stats{flex-wrap:wrap}.timeline{padding:16px}.ticker{word-spacing:.1em}}
+
+
+/* Cinematic motion enhancement — independently implemented for Mugesh's portfolio. */
+.intro-overlay{
+  position:fixed;inset:0;z-index:999;display:grid;place-items:center;
+  background:#050505;overflow:hidden;pointer-events:none;
+  animation:intro-exit .85s cubic-bezier(.76,0,.24,1) 1.85s both;
+}
+.intro-word{
+  position:absolute;text-align:center;font-size:clamp(3rem,15vw,14rem);
+  font-weight:900;letter-spacing:-.085em;line-height:1;white-space:nowrap;
+  color:#f5f5f5;text-shadow:0 12px 55px #000;
+}
+.intro-first{animation:intro-first-word 1.05s cubic-bezier(.16,1,.3,1) both}
+.intro-second{color:var(--accent);animation:intro-second-word 1.2s cubic-bezier(.16,1,.3,1) .73s both}
+.intro-line{
+  position:absolute;top:calc(50% + clamp(34px,9vw,110px));height:2px;
+  width:0;background:var(--accent);box-shadow:0 0 30px #ccff0090;
+  animation:intro-rule 1.65s ease .28s both;
+}
+.intro-caption{
+  position:absolute;bottom:8%;font:600 11px/1.2 monospace;
+  letter-spacing:.35em;color:#b5b5b5;animation:intro-caption-in 1s ease .45s both;
+}
+@keyframes intro-first-word{
+  0%{opacity:0;transform:translateY(60px) scale(1.05);filter:blur(9px)}
+  35%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  70%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-55px)}
+}
+@keyframes intro-second-word{
+  0%{opacity:0;transform:translateY(65px);filter:blur(10px)}
+  40%,80%{opacity:1;transform:translateY(0);filter:blur(0)}
+  100%{opacity:1;transform:translateY(-8px)}
+}
+@keyframes intro-rule{0%{width:0;opacity:0}35%{opacity:1}100%{width:min(70vw,900px);opacity:.75}}
+@keyframes intro-caption-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-exit{
+  0%{opacity:1;visibility:visible;clip-path:inset(0 0 0 0)}
+  100%{opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0)}
+}
+.hero::before{
+  content:"";pointer-events:none;position:absolute;inset:0;
+  background:radial-gradient(circle at 73% 47%,#ccff0010,transparent 48%);
+}
+.hero h1{position:relative;text-shadow:0 16px 55px #00000065}
+.hero h1 span{background:linear-gradient(115deg,#ccff00 18%,#f1ff9a 50%,#ccff00 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-visual{will-change:auto}
+.orbit{animation:orbit-spin 32s linear infinite}
+.orbit.second{animation:orbit-counter 42s linear infinite}
+@keyframes orbit-spin{from{transform:rotate(-16deg)}to{transform:rotate(344deg)}}
+@keyframes orbit-counter{from{transform:rotate(22deg)}to{transform:rotate(-338deg)}}
+.ticker{overflow:hidden;padding:14px 0;white-space:nowrap;text-align:left}
+.ticker-track{display:flex;width:max-content;align-items:center;animation:ticker-travel 24s linear infinite}
+.ticker-track>span{display:inline-block;flex:0 0 auto;padding-right:2.2em;word-spacing:.35em}
+@keyframes ticker-travel{to{transform:translateX(-50%)}}
+.project-card,.skill-card,.gallery figure,.about-photo{
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s;
+}
+.project-card:hover{transform:translateY(-9px);border-color:#ccff0070;box-shadow:0 24px 55px #000b,0 0 35px #ccff0012}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px #ccff000a}
+.project-preview img{transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover .project-preview img{transform:scale(1.035)}
+.button{position:relative;overflow:hidden;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.button:hover{transform:translateY(-3px)}
+.nav a{position:relative;transition:color .25s}
+.nav a::after{content:"";position:absolute;height:1px;background:var(--accent);left:0;right:100%;bottom:-5px;transition:right .35s}
+.nav a:hover::after,.nav a:focus-visible::after{right:0}
+@media(max-width:800px){.intro-word{font-size:clamp(2.7rem,13vw,7rem)}.hero-visual{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){
+  .intro-overlay{display:none!important}
+  .intro-first,.intro-second,.intro-line,.intro-caption,.orbit,.ticker-track{animation:none!important}
+  .ticker-track>span[aria-hidden="true"]{display:none}
+  .project-card:hover,.skill-card:hover,.button:hover{transform:none}
+}
