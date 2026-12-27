@@ -21,18 +21,38 @@ export default function App() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)',()=>{
-      gsap.from('.hero-copy > *',{y:20,opacity:0,stagger:.09,duration:.65,clearProps:'all'});
-      gsap.from('.hero-portrait',{y:25,opacity:0,duration:.9,clearProps:'all'});
-      gsap.utils.toArray('[data-reveal]',root.current).forEach(el=>gsap.from(el,{y:24,opacity:0,duration:.65,clearProps:'all',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+      // Cinematic, layered hero entrance; the CSS intro screen has a graceful fallback.
+      const intro = gsap.timeline({delay:1.25,defaults:{ease:'power3.out'}});
+      intro.from('.header',{y:-34,opacity:0,duration:.75,clearProps:'all'})
+        .from('.hero-copy > *',{y:58,opacity:0,duration:1.05,stagger:.13,clearProps:'all'},'-=.45')
+        .from('.hero-portrait',{y:240,opacity:0,scale:1.08,duration:1.65,ease:'power4.out',clearProps:'all'},'-=1.20')
+        .from('.hero-bottom',{y:15,opacity:0,duration:.7,clearProps:'all'},'-=.85');
+      gsap.utils.toArray('[data-reveal]',root.current).forEach((el)=>{
+        const heading=el.querySelector('.section-heading');
+        if(heading) gsap.from(heading,{y:65,opacity:0,duration:1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:el,start:'top 84%',once:true}});
+        const cards=el.querySelectorAll('.skill-card, .project-card, .gallery figure, .timeline');
+        if(cards.length) gsap.from(cards,{y:65,opacity:0,duration:.85,stagger:.10,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:cards[0],start:'top 90%',once:true}});
+        if(!heading && !cards.length) gsap.from(el,{y:35,opacity:0,duration:.8,clearProps:'all',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+      });
+      gsap.from('.about-photo',{y:60,opacity:0,duration:1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 80%',once:true}});
+    },root.current);
+    mm.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)',()=>{
+      gsap.to('.hero-portrait',{y:-65,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:1}});
     },root.current);
     return ()=>mm.revert();
   },[]);
   return <div ref={root} className="portfolio">
+    <div className="intro-overlay" aria-hidden="true">
+      <div className="intro-word intro-first">MUGESH</div>
+      <div className="intro-word intro-second">PORTFOLIO</div>
+      <span className="intro-line" />
+      <span className="intro-caption">DATA / DESIGN / DISCOVERY</span>
+    </div>
     <a className="skip" href="#main-content">Skip to content</a>
     <header className="header"><a className="brand" href="#home" aria-label="Mugesh Prithiv home">MP<span>.</span></a><button className="menu-toggle" type="button" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(old=>!old)}>{menu?'Close':'Menu'}</button><nav id="main-nav" className={menu?'nav open':'nav'} onKeyDown={e=>{if(e.key==='Escape'){setMenu(false);document.querySelector('.menu-toggle')?.focus();}}} aria-label="Main navigation">{links.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}</nav><a className="header-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></header>
     <main id="main-content" tabIndex={-1}>
       <section id="home" className="hero wrap"><div className="hero-copy"><p className="eyebrow"><span className="dot"/> Portfolio / Data analytics</p><h1>MUGESH<br/><span>PRITHIV.J</span></h1><p className="hero-role">Data Analyst <span>/</span> Entry Level</p><p className="intro">Turning raw data into meaningful business insights through analysis, visualization and reporting.</p><div className="actions"><a className="button primary" href="#projects">Explore my work ↗</a><a className="button" href="#resume">Resume ↓</a></div></div><div className="hero-visual"><div className="orbit"/><div className="orbit second"/><div className="hero-grid"/><img className="hero-portrait" src={imageRoot+'hero-portrait.webp'} alt="Mugesh Prithiv in a black shirt with arms crossed" fetchPriority="high" width="1086" height="1448"/><div className="visual-label">MP / 001<br/>DATA IN FOCUS</div></div><div className="hero-bottom"><span>COIMBATORE / INDIA</span><span>SCROLL TO EXPLORE ↓</span></div></section>
-      <div className="ticker" aria-label="Core skills">PYTHON <b>✳</b> SQL <b>✳</b> EXCEL <b>✳</b> POWER BI <b>✳</b> TABLEAU</div>
+      <div className="ticker" aria-label="Core skills"><div className="ticker-track"><span>PYTHON <b>✳</b> SQL <b>✳</b> EXCEL <b>✳</b> POWER BI <b>✳</b> TABLEAU <b>✳</b>&nbsp;</span><span aria-hidden="true">PYTHON <b>✳</b> SQL <b>✳</b> EXCEL <b>✳</b> POWER BI <b>✳</b> TABLEAU <b>✳</b>&nbsp;</span></div></div>
       <section id="about" className="section wrap" data-reveal><SectionHeading number="01" label="About">Commerce meets <em>data.</em></SectionHeading><div className="about-grid"><figure className="about-photo"><img src={imageRoot+'about-portrait.webp'} alt="Mugesh in a white linen shirt" loading="lazy" decoding="async" width="1086" height="1448"/><figcaption>01 / Behind the data</figcaption></figure><div className="about-copy"><p className="large-copy">{profile.summary}</p><p>{profile.expertise}</p><p>{profile.strengths}</p><p>Languages: {profile.languages.join(" · ")}</p><div className="stats"><div><strong>{String(projects.length).padStart(2,"0")}</strong><span>Portfolio projects</span></div><div><strong>7.29</strong><span>Degree CGPA</span></div></div></div></div></section>
       <section id="skills" className="section wrap" data-reveal><SectionHeading number="02" label="Toolkit">Skills that <em>connect.</em></SectionHeading><div className="skill-grid">{skills.map(([num,title,desc])=><article className="skill-card" key={num}><span className="eyebrow">{num} /</span><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
       <section id="experience" className="section wrap" data-reveal><SectionHeading number="03" label="Experience">From audit <em>to analytics.</em></SectionHeading><article className="timeline"><p className="eyebrow">{experience.dates}</p><div><h3>{experience.role}</h3><p>{experience.employer} / {experience.location}</p><ul className="duties">{experience.duties.map(d=><li key={d}>{d}</li>)}</ul></div></article></section>
