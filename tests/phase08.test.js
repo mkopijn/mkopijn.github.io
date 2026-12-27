@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {validateMessage} from '../src/services/contact.js';
+import {getPublicationFlags} from '../src/services/contact-config.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('non-string form fields rejected',()=>assert.equal(Object.keys(validateMessage({name:{},email:123,subject:[],message:123}).errors).length,4));
+test('null form input rejected safely',()=>assert.equal(Object.keys(validateMessage(null).errors).length,4));
+test('non-string trap blocked',()=>assert.ok(validateMessage({website:42}).errors.website));
+test('private content not public by default',()=>{assert.deepEqual(getPublicationFlags(),{contact:false,resume:false});assert.ok(!existsSync(new URL('../public/resume.pdf',import.meta.url)));});
+test('private directories denied by dev config',()=>assert.match(read('vite.config.js'),/\*\*\/private-content\/\*\*/));
+test('email sdk deferred to submit',()=>{const s=read('src/components/ContactForm.jsx');assert.match(s,/await import\('@emailjs\/browser'\)/);assert.doesNotMatch(s,/^import emailjs/m);});
+test('approved public site indexed',()=>assert.match(read('index.html'),/content="index,follow"/));
+test('hero dimensions specified',()=>assert.match(read('src/App.jsx'),/fetchPriority="high" width="1086" height="1448"/));
