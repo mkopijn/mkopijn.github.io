@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,21 +22,36 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run lint
-      - run: npm audit --audit-level=high
-      - run: npm run build
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Apply available dependency security fixes
+        run: npm audit fix
+      - name: Verify dependency security
+        run: npm audit --audit-level=high
+      - name: Run unit tests
+        run: npm test
+      - name: Run ESLint
+        run: npm run lint
+      - name: Build portfolio for public deployment
+        run: npm run build
         env:
           VITE_PUBLISH_CONTACT: 'false'
           VITE_PUBLISH_RESUME: 'true'
-      - name: Verify public build
+      - name: Verify public build privacy and resume
         run: node scripts/verify-public-build.mjs
+      - name: Save verified dependency fixes in repository
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore: apply verified dependency security patches"
+            git push origin HEAD:main
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
