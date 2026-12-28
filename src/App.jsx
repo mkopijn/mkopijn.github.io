@@ -32,8 +32,32 @@ export default function App() {
         if(heading) gsap.from(heading,{y:65,opacity:0,duration:1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:el,start:'top 84%',once:true}});
         const cards=el.querySelectorAll('.skill-card, .project-card, .gallery figure, .timeline');
         if(cards.length) gsap.from(cards,{y:65,opacity:0,duration:.85,stagger:.10,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:cards[0],start:'top 90%',once:true}});
-        if(!heading && !cards.length) gsap.from(el,{y:35,opacity:0,duration:.8,clearProps:'all',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+        if(!heading && !cards.length && el.id !== 'contact') gsap.from(el,{y:35,opacity:0,duration:.8,clearProps:'all',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
       });
+      // Re-trigger the Let's Talk reveal whenever the contact section is re-entered,
+      // including when navigating back to it from the footer or an earlier section.
+      const contactHeading = root.current?.querySelector('.contact h2');
+      const contactIntro = root.current?.querySelector('.contact .contact-intro');
+      if (contactHeading) {
+        const playContactReveal = () => {
+          gsap.killTweensOf([contactHeading, contactIntro].filter(Boolean));
+          gsap.fromTo(contactHeading,
+            {autoAlpha:0,y:75,scale:.94,filter:'blur(10px)'},
+            {autoAlpha:1,y:0,scale:1,filter:'blur(0px)',duration:1.05,ease:'power3.out',overwrite:true,clearProps:'all'}
+          );
+          if (contactIntro) gsap.fromTo(contactIntro,
+            {autoAlpha:0,y:30},
+            {autoAlpha:1,y:0,duration:.8,delay:.16,ease:'power2.out',overwrite:true,clearProps:'all'}
+          );
+        };
+        ScrollTrigger.create({
+          trigger:'#contact',
+          start:'top 78%',
+          end:'bottom 12%',
+          onEnter:playContactReveal,
+          onEnterBack:playContactReveal,
+        });
+      }
       gsap.from('.about-intro-photo',{y:110,opacity:0,scale:.97,duration:1.15,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 83%',once:true}});
       gsap.from('.about-intro-title',{y:90,opacity:0,duration:1.1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 79%',once:true}});
       gsap.from('.about-intro-card',{y:70,opacity:0,duration:1.1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 76%',once:true}});
@@ -79,7 +103,7 @@ export default function App() {
       <section id="education" className="section wrap" data-reveal><SectionHeading number="05" label="Education">Always <em>learning.</em></SectionHeading><div className="education-grid">{education.map(e=><article className="skill-card" key={e.title}><p className="eyebrow">{e.dates}</p><h3>{e.title}</h3><p>{e.institution}</p><p>{e.score}</p></article>)}<article id="certification" className="skill-card"><p className="eyebrow">{certification.status}</p><h3>{certification.title}</h3><p>{certification.description}</p></article></div></section>
       <section className="section wrap" id="beyond-work" data-reveal><SectionHeading number="06" label="Beyond work">Life beyond <em>the screen.</em></SectionHeading><div className="gallery">{gallery.map(item=><figure key={item.file}><img src={imageRoot+'lifestyle/'+item.file} alt={item.alt} loading="lazy" decoding="async"/><figcaption>{item.title}</figcaption></figure>)}</div></section>
       <section id="resume" className="section wrap" data-reveal><SectionHeading number="07" label="Resume">My <em>profile.</em></SectionHeading>{flags.resume ? <><p>View my latest Data Analyst resume, or download a copy.</p><div className="actions"><a className="button primary" href="./resume.pdf" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a className="button" href="./resume.pdf" download="Mugesh_Prithiv_Resume.pdf">Download PDF ↓</a></div><iframe className="resume-frame" title="Mugesh Prithiv Data Analyst resume" src="./resume.pdf" loading="lazy"/></> : <p>Resume preview and download are disabled until publication is authorized.</p>}</section>
-      <section id="contact" className="contact section" data-reveal><div className="wrap"><p className="eyebrow">08 / Contact</p><h2>LET'S TALK<span>.</span></h2><p>Data analytics, business intelligence and new opportunities.</p><ContactForm/><div className="actions"><a className="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
+      <section id="contact" className="contact section" data-reveal><div className="wrap"><p className="eyebrow">08 / Contact</p><h2>LET'S TALK<span>.</span></h2><p className="contact-intro">Data analytics, business intelligence and new opportunities.</p><ContactForm/><div className="actions"><a className="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
     </main><footer className="wrap footer"><span>MP. / Mugesh Prithiv.J</span><span>Data Analyst Portfolio · 2026</span><a href="#home">Back to top ↑</a></footer>
   </div>;
 }
