@@ -34,7 +34,9 @@ export default function App() {
         if(cards.length) gsap.from(cards,{y:65,opacity:0,duration:.85,stagger:.10,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:cards[0],start:'top 90%',once:true}});
         if(!heading && !cards.length) gsap.from(el,{y:35,opacity:0,duration:.8,clearProps:'all',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
       });
-      gsap.from('.about-photo',{y:60,opacity:0,duration:1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 80%',once:true}});
+      gsap.from('.about-intro-photo',{y:110,opacity:0,scale:.97,duration:1.15,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 83%',once:true}});
+      gsap.from('.about-intro-title',{y:90,opacity:0,duration:1.1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 79%',once:true}});
+      gsap.from('.about-intro-card',{y:70,opacity:0,duration:1.1,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:'#about',start:'top 76%',once:true}});
     },root.current);
     mm.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)',()=>{
       gsap.to('.hero-portrait',{y:-65,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:1}});
@@ -53,7 +55,24 @@ export default function App() {
     <main id="main-content" tabIndex={-1}>
       <section id="home" className="hero wrap"><div className="hero-copy"><p className="eyebrow"><span className="dot"/> Portfolio / Data analytics</p><h1>MUGESH<br/><span>PRITHIV.J</span></h1><p className="hero-role">Data Analyst <span>/</span> Entry Level</p><p className="intro">Turning raw data into meaningful business insights through analysis, visualization and reporting.</p><div className="actions"><a className="button primary" href="#projects">Explore my work ↗</a><a className="button" href="#resume">Resume ↓</a></div></div><div className="hero-visual"><div className="orbit"/><div className="orbit second"/><div className="hero-grid"/><img className="hero-portrait" src={imageRoot+'hero-portrait.webp'} alt="Mugesh Prithiv in a black shirt with arms crossed" fetchPriority="high" width="1086" height="1448"/><div className="visual-label">MP / 001<br/>DATA IN FOCUS</div></div><div className="hero-bottom"><span>COIMBATORE / INDIA</span><span>SCROLL TO EXPLORE ↓</span></div></section>
       <div className="ticker" aria-label="Core skills"><div className="ticker-track"><span>PYTHON <b>✳</b> SQL <b>✳</b> EXCEL <b>✳</b> POWER BI <b>✳</b> TABLEAU <b>✳</b>&nbsp;</span><span aria-hidden="true">PYTHON <b>✳</b> SQL <b>✳</b> EXCEL <b>✳</b> POWER BI <b>✳</b> TABLEAU <b>✳</b>&nbsp;</span></div></div>
-      <section id="about" className="section wrap" data-reveal><SectionHeading number="01" label="About">Commerce meets <em>data.</em></SectionHeading><div className="about-grid"><figure className="about-photo"><img src={imageRoot+'about-portrait.webp'} alt="Mugesh in a white linen shirt" loading="lazy" decoding="async" width="1086" height="1448"/><figcaption>01 / Behind the data</figcaption></figure><div className="about-copy"><p className="large-copy">{profile.summary}</p><p>{profile.expertise}</p><p>{profile.strengths}</p><p>Languages: {profile.languages.join(" · ")}</p><div className="stats"><div><strong>{String(projects.length).padStart(2,"0")}</strong><span>Portfolio projects</span></div><div><strong>7.29</strong><span>Degree CGPA</span></div></div></div></div></section>
+      <section id="about" className="section about-intro-section wrap" data-reveal aria-labelledby="about-intro-title">
+        <div className="about-intro-layout">
+          <figure className="about-intro-photo">
+            <img src={imageRoot+'about-portrait.webp'} alt="Mugesh Prithiv in a white shirt" loading="lazy" decoding="async" width="1086" height="1448"/>
+            <figcaption>MUGESH / THE PERSON BEHIND THE DATA</figcaption>
+          </figure>
+          <div className="about-intro-content">
+            <p className="eyebrow about-intro-kicker">01 / ABOUT ME</p>
+            <h2 className="about-intro-title" id="about-intro-title">Intro<span className="about-intro-period">.</span></h2>
+            <article className="about-intro-card">
+              <p className="about-intro-lead">Hey, I'm <strong>Mugesh Prithiv.J</strong>, an aspiring <strong>Data Analyst</strong> with a background in Commerce (Computer Applications) and practical experience supporting financial and statutory audits.</p>
+              <p>I enjoy finding insights in data, transforming raw information into clear visuals, and building useful dashboards. My toolkit includes <strong>Python, SQL, Excel, Power BI, Tableau</strong>, and data visualization libraries.</p>
+              <p>Through projects covering finance analytics and business systems, I'm growing my skills in data cleaning, validation, exploratory analysis, and reporting.</p>
+              <div className="about-intro-foot"><span>ANALYZE. VISUALIZE. IMPROVE.</span><a href="#projects" aria-label="Explore Mugesh's projects">EXPLORE WORK ↗</a></div>
+            </article>
+          </div>
+        </div>
+      </section>
       <section id="skills" className="section wrap" data-reveal><SectionHeading number="02" label="Toolkit">Skills that <em>connect.</em></SectionHeading><div className="skill-grid">{skills.map(([num,title,desc])=><article className="skill-card" key={num}><span className="eyebrow">{num} /</span><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
       <section id="experience" className="section wrap" data-reveal><SectionHeading number="03" label="Experience">From audit <em>to analytics.</em></SectionHeading><article className="timeline"><p className="eyebrow">{experience.dates}</p><div><h3>{experience.role}</h3><p>{experience.employer} / {experience.location}</p><ul className="duties">{experience.duties.map(d=><li key={d}>{d}</li>)}</ul></div></article></section>
       <section id="projects" className="section wrap" data-reveal><SectionHeading number="04" label="Selected work">Data in <em>action.</em></SectionHeading><div className="filters" aria-label="Filter projects">{['All','Analytics','Business systems','Web development'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="project-grid">{projects.map(([title,category,tech,desc,url],i)=>(filter==='All'||filter===category)&&<article key={title} className={'project-card '+(i===0?'featured':'')}><ProjectArt index={i}/><div className="project-body"><p className="eyebrow">{category} / {String(i+1).padStart(2,'0')}</p><h3>{title}</h3><p>{desc}</p><p className="tech">{tech}</p><div className="project-links"><a className="button" href={url} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div><span className="pending">{i===0?"Notebook chart, not a dashboard screenshot":"Application screenshot pending"}</span></div></article>)}</div></section>
