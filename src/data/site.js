@@ -2,7 +2,7 @@
 export const site = Object.freeze({
   name: 'Mugesh Prithiv.J',
   role: 'Data Analyst | Entry Level',
-  theme: 'black-aurora-purple',
+  theme: 'midnight-emerald-glass',
   hosting: 'github-pages',
   hero: 'personal-photograph',
   projectPreviews: 'actual-screenshots',
