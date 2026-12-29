@@ -242,3 +242,61 @@ body{
 .form-field input:focus-visible,.form-field textarea:focus-visible{outline-color:#8ae7ff}
 @media(max-width:800px){body{background-attachment:scroll}.hero-visual::before{inset:9% -3% -4%}.hero-visual::after{opacity:.56}}
 @media(prefers-reduced-motion:reduce){.hero-visual::before{animation:none!important}}
+
+/* Animated upward market chart behind the original portrait.
+   Drawn as original SVG geometry—not the watermarked stock reference image. */
+.hero-market-chart{
+  position:absolute;
+  inset:2% -5% 0;
+  width:110%;
+  height:96%;
+  z-index:0;
+  overflow:visible;
+  pointer-events:none;
+  opacity:.90;
+  filter:drop-shadow(0 0 14px rgba(74,190,255,.30));
+}
+.hero-market-chart .market-chart-grid{opacity:.68}
+.hero-market-chart .market-chart-line,
+.hero-market-chart .market-chart-glow{
+  stroke-dasharray:950;
+  stroke-dashoffset:950;
+  animation:market-rise 8s cubic-bezier(.45,0,.18,1) infinite;
+}
+.hero-market-chart .market-chart-glow{opacity:.7}
+.hero-market-chart .market-chart-area{
+  transform-origin:50% 100%;
+  animation:market-area-rise 8s ease-in-out infinite;
+}
+.hero-market-chart .market-chart-arrow,
+.hero-market-chart .market-chart-sparkles{
+  animation:market-chart-highlight 8s ease-in-out infinite;
+}
+.hero-market-chart .market-chart-sparkles{filter:drop-shadow(0 0 8px #82eaff)}
+@keyframes market-rise{
+  0%,5%{stroke-dashoffset:950}
+  65%,88%{stroke-dashoffset:0}
+  100%{stroke-dashoffset:950}
+}
+@keyframes market-area-rise{
+  0%,8%{opacity:.13;transform:scaleY(.96)}
+  65%,88%{opacity:.65;transform:scaleY(1)}
+  100%{opacity:.13;transform:scaleY(.96)}
+}
+@keyframes market-chart-highlight{
+  0%,40%{opacity:.1}
+  65%,88%{opacity:1}
+  100%{opacity:.1}
+}
+.hero-visual .hero-portrait{position:relative;z-index:2}
+.hero-visual .visual-label{z-index:3}
+@media(max-width:800px){
+  .hero-market-chart{inset:4% -3% 0;width:106%;height:92%;opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-market-chart .market-chart-line,
+  .hero-market-chart .market-chart-glow{animation:none!important;stroke-dashoffset:0}
+  .hero-market-chart .market-chart-area,
+  .hero-market-chart .market-chart-arrow,
+  .hero-market-chart .market-chart-sparkles{animation:none!important;opacity:.7;transform:none}
+}
