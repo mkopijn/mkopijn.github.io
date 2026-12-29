@@ -4,7 +4,7 @@ import {site, sections} from '../src/data/site.js';
 import {getEmailConfig, getPublicationFlags} from '../src/services/contact-config.js';
 test('approved decisions preserved', () => {
   assert.equal(site.hosting, 'github-pages'); assert.equal(site.hero, 'personal-photograph');
-  assert.equal(site.theme, 'graphite-champagne-gold'); assert.equal(site.contactProvider, 'emailjs');
+  assert.equal(site.theme, 'black-ice-blue'); assert.equal(site.contactProvider, 'emailjs');
   assert.equal(site.originalAssetsOnly, true); assert.equal(site.resumeAccess, 'preview-and-download');
   assert.equal(site.projectPreviews, 'actual-screenshots'); assert.equal(new Set(sections).size, 8);
 });
