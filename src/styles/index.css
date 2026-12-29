@@ -155,3 +155,98 @@ body{background:var(--background);background-image:radial-gradient(ellipse at 80
 .form-field input,.form-field textarea{background:#091624;border-color:#35516d}
 .form-field input:focus-visible,.form-field textarea:focus-visible{outline-color:#54cfff}
 @media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
+
+
+/* GLACIER-ICE THEME 2026
+   Original CSS artwork inspired by the supplied icy water / cracked glacier
+   image. No third-party or watermarked image is used in the public website. */
+:root { --ice-edge: rgba(172,237,255,.7); }
+body{
+  background-color:#01050b;
+  background-image:
+    radial-gradient(ellipse 110% 46% at 76% -8%,rgba(9,97,168,.20),transparent 65%),
+    radial-gradient(ellipse 65% 55% at 5% 58%,rgba(4,39,78,.15),transparent 80%);
+  background-attachment:fixed;
+}
+.header{background:rgba(1,6,13,.91);border-bottom-color:rgba(86,172,211,.18);box-shadow:0 6px 35px #0005}
+.header-cta{border-color:rgba(115,221,255,.45)}
+.header-cta:hover{box-shadow:0 0 26px rgba(59,188,249,.20)}
+.intro-overlay{background:radial-gradient(ellipse 70% 55% at 50% 43%,#05305b,#01050b 76%)}
+.intro-second{color:#91e9ff;text-shadow:0 0 38px rgba(37,182,255,.35)}
+.intro-line{background:linear-gradient(90deg,transparent,#7fe5ff 32%,#e0faff 50%,#7fe5ff 68%,transparent);box-shadow:0 0 40px rgba(82,210,255,.65)}
+.hero{isolation:isolate}
+.hero::before{
+  content:"";position:absolute;z-index:-1;inset:-4% -6%;
+  pointer-events:none;
+  background:radial-gradient(ellipse 55% 49% at 74% 43%,rgba(16,120,198,.19),transparent 80%);
+}
+.hero-visual{
+  isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse 43% 35% at 50% 54%,rgba(51,194,251,.35),transparent 85%),
+    radial-gradient(ellipse 68% 56% at 52% 84%,rgba(13,72,126,.35),transparent 80%),
+    linear-gradient(160deg,#030d1b,#06172a 46%,#01070e);
+}
+/* Faceted glacier silhouettes behind the portrait. */
+.hero-visual::before{
+  content:"";position:absolute;z-index:-1;inset:10% -9% 0;
+  pointer-events:none;opacity:.75;
+  background:
+    linear-gradient(123deg,transparent 45%,rgba(183,243,255,.3) 45.16%,transparent 45.45%),
+    linear-gradient(161deg,transparent 47%,rgba(160,229,255,.28) 47.2%,transparent 47.5%),
+    linear-gradient(21deg,transparent 58%,rgba(109,219,255,.22) 58.2%,transparent 58.55%),
+    linear-gradient(144deg,transparent 68%,rgba(184,237,255,.17) 68.18%,transparent 68.48%),
+    linear-gradient(75deg,rgba(9,59,104,.27),rgba(4,36,68,.2));
+  clip-path:polygon(0 44%,15% 38%,27% 47%,42% 21%,56% 41%,70% 17%,84% 34%,100% 19%,100% 100%,0 100%);
+  filter:drop-shadow(0 0 14px rgba(106,224,255,.26));
+  animation:glacier-drift 13s ease-in-out infinite alternate;
+}
+.hero-visual::after{
+  content:"";pointer-events:none;position:absolute;inset:0;z-index:0;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse 40% 15% at 50% 77%,rgba(104,227,255,.16),transparent),
+    conic-gradient(from 260deg at 50% 44%,transparent 0deg,rgba(117,225,255,.09) 28deg,transparent 52deg,transparent 290deg,rgba(117,225,255,.08) 315deg,transparent 340deg);
+  mix-blend-mode:screen;
+}
+@keyframes glacier-drift{from{transform:translateY(0) scale(1)}to{transform:translateY(-13px) scale(1.025)}}
+.hero-portrait{position:relative;z-index:1;filter:drop-shadow(0 0 32px rgba(31,145,216,.21))}
+.hero h1 span{
+  background:linear-gradient(110deg,#65d6ff 5%,#f0fdff 43%,#61d5ff 70%,#1298df 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 16px rgba(77,210,255,.12));
+}
+.orbit,.orbit.second{border-color:rgba(114,222,255,.34);box-shadow:0 0 20px rgba(39,162,235,.12)}
+.ticker{background:linear-gradient(93deg,#0874b9,#71dfff 48%,#137dbb 100%);color:#020d19}
+.button.primary{background:linear-gradient(115deg,#50c8fa,#b8f0ff);border-color:#71dbff;color:#02111e;box-shadow:0 8px 29px rgba(45,164,242,.18)}
+.button.primary:hover{background:#e0faff;border-color:#e0faff;box-shadow:0 9px 33px rgba(68,212,255,.3)}
+.section{border-bottom-color:rgba(73,149,191,.2)}
+.section-heading h2 em,.contact h2 span{color:#79dfff;text-shadow:0 0 35px rgba(48,176,241,.17)}
+.skill-card,.project-card,.timeline,.about-intro-card{
+  background:linear-gradient(140deg,rgba(12,39,63,.85),rgba(4,14,26,.98));
+  border-color:rgba(70,139,177,.34);
+  box-shadow:inset 0 1px 0 rgba(171,234,255,.035),0 20px 50px #0003;
+}
+.skill-card:hover,.project-card:hover{
+  border-color:rgba(141,226,255,.75);
+  box-shadow:0 22px 55px #0009,0 0 37px rgba(44,169,239,.18);
+}
+.about-intro-card::before{
+  background:radial-gradient(circle at 100% 0%,rgba(66,185,248,.16),transparent 55%);
+}
+.about-intro-photo{box-shadow:0 25px 65px #0008,0 0 0 1px rgba(130,213,253,.25)}
+.contact{
+  background:
+    radial-gradient(ellipse 80% 55% at 88% 90%,rgba(16,100,176,.29),transparent 73%),
+    linear-gradient(180deg,#01050b,#051426);
+}
+.form-field input,.form-field textarea{background:#071728;border-color:#355b78}
+.form-field input:focus-visible,.form-field textarea:focus-visible{outline-color:#8ae7ff}
+@media(max-width:800px){
+  body{background-attachment:scroll}
+  .hero-visual::before{inset:9% -2% 0}
+  .hero-visual::after{opacity:.52}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual::before{animation:none!important}
+}
